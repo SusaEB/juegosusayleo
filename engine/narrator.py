@@ -3,9 +3,7 @@ from settings import PALETTE
 import time
 
 class Narrator:
-    """Narrador externo con subtítulos y beep de voz (placeholder).
-    En un proyecto real, reemplazar por archivos de voz por línea.
-    """
+    """Narrador externo con subtítulos y beep de voz (placeholder)."""
     def __init__(self, font):
         self.font = font
         self.queue = []
@@ -32,15 +30,21 @@ class Narrator:
             if self.timer >= self.visible_time:
                 self.active = None
 
-    def draw(self, surf):
-        if not self.active: return
+    def draw(self, surf, offset_y=0):
+        """Dibuja el texto del narrador. offset_y permite mover la caja verticalmente."""
+        if not self.active:
+            return
+
         margin = 20
         text = self.active
-        # caja semi-transparente
         w, h = surf.get_size()
-        box = pygame.Surface((w, 80), pygame.SRCALPHA)
+
+        # Caja semi-transparente
+        box_height = 80
+        box = pygame.Surface((w, box_height), pygame.SRCALPHA)
         box.fill((20, 20, 25, 150))
-        surf.blit(box, (0, h - 90))
-        # texto
+        surf.blit(box, (0, offset_y))  # usamos offset_y en lugar de h - 90
+
+        # Texto
         rendered = self.font.render(text, True, PALETTE["white"])
-        surf.blit(rendered, (margin, h - 80))
+        surf.blit(rendered, (margin, offset_y + 10))
